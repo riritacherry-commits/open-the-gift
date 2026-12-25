@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A special Christmas and New Year gift for Nichan.">
+  <title>A Special Gift for Nichan 💗</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffe1eb, #f9c6d5);
+      font-family: Georgia, serif;
+      overflow: hidden;
+    }
+    .container { text-align: center; padding: 15px; }
+    h2 { color: #a83d62; font-size: 25px; }
+    .gift {
+      position: relative;
+      display: block;
+      width: 150px;
+      height: 120px;
+      margin: 60px auto;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .gift:focus-visible { outline: 3px solid #754153; outline-offset: 8px; border-radius: 8px; }
+    .box {
+      position: absolute;
+      bottom: 0;
+      width: 150px;
+      height: 90px;
+      background: #e94f87;
+      border-radius: 8px;
+    }
+    .box::before {
+      content: "";
+      position: absolute;
+      left: 63px;
+      width: 25px;
+      height: 100%;
+      background: #ffe5a3;
+    }
+    .lid {
+      position: absolute;
+      top: 15px;
+      left: -10px;
+      width: 170px;
+      height: 28px;
+      background: #c93670;
+      border-radius: 7px;
+      transition: transform 0.7s;
+      z-index: 2;
+    }
+    .lid::before {
+      content: "";
+      position: absolute;
+      left: 73px;
+      width: 25px;
+      height: 100%;
+      background: #ffe5a3;
+    }
+    .gift.open .lid { transform: translateY(-65px) rotate(-15deg); }
+    .bow {
+      position: absolute;
+      top: -15px;
+      left: 53px;
+      width: 45px;
+      height: 30px;
+      border: 9px solid #ffe5a3;
+      border-radius: 50%;
+      z-index: 3;
+    }
+    .letter {
+      display: none;
+      background: #fffaf2;
+      padding: 25px;
+      width: 290px;
+      max-width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px #c8799270;
+      color: #754153;
+      animation: appear 1s ease;
+      line-height: 1.7;
+    }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .heart {
+      position: fixed;
+      bottom: -30px;
+      animation: float 6s linear forwards;
+      pointer-events: none;
+    }
+    @keyframes float {
+      to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h2 id="heading">You have a special gift, Nichan! 💗</h2>
+    <button class="gift" id="gift" type="button" aria-label="Open the gift">
+      <span class="lid" aria-hidden="true"></span>
+      <span class="bow" aria-hidden="true"></span>
+      <span class="box" aria-hidden="true"></span>
+    </button>
+    <p id="hint">Tap the gift to open it 🎁</p>
+    <section class="letter" id="letter" aria-live="polite" aria-labelledby="letter-heading">
+      <h2 id="letter-heading">Merry Christmas! 🎄</h2>
+      <p><b>And an early Happy New Year, Nichan!</b></p>
+      <p>Maybe we didn't spend much time together or talk much this year, but you're still my favourite and most beloved elder brother.</p>
+      <p>I love you soooo much! 💗 So please don't misunderstand me or be rude to me, you idiot monkey. 😭</p>
+      <p><b>Your little sis,</b><br>Riri ♡</p>
+    </section>
+  </main>
+  <script>
+    const gift = document.getElementById("gift");
+    gift.addEventListener("click", () => {
+      if (gift.classList.contains("open")) return;
+      gift.classList.add("open");
+      setTimeout(() => {
+        gift.hidden = true;
+        document.getElementById("hint").hidden = true;
+        document.getElementById("heading").hidden = true;
+        document.getElementById("letter").style.display = "block";
+      }, 800);
+    });
+
+    function hearts() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.setAttribute("aria-hidden", "true");
+      heart.textContent = ["💗", "💕", "✨", "🌸"][Math.floor(Math.random() * 4)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (15 + Math.random() * 20) + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(hearts, 600);
+  </script>
+</body>
+</html>
